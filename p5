@@ -1,0 +1,194 @@
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from IPython.display import display
+
+# Step 1 – Create Dataset
+rng = np.random.default_rng(7)
+
+dates = pd.date_range("2025-01-01", periods=12, freq="ME")
+regions = ["North", "South", "East", "West"]
+stores = [f"S{i:02d}" for i in range(1, 7)]
+categories = ["Electronics", "Furniture", "Office Supplies"]
+
+rows = []
+
+for d in dates:
+    for r in regions:
+        for s in rng.choice(stores, size=3, replace=False):
+            for c in categories:
+                units = rng.integers(5, 80)
+
+                price = (
+                    rng.uniform(200, 5000)
+                    if c != "Office Supplies"
+                    else rng.uniform(20, 600)
+                )
+
+                revenue = round(units * price, 2)
+
+                rows.append([
+                    d, r, s, c, units,
+                    round(price, 2), revenue
+                ])
+
+df = pd.DataFrame(
+    rows,
+    columns=[
+        "Date", "Region", "Store", "Category",
+        "Units", "UnitPrice", "Revenue"
+    ]
+)
+
+# Format Date
+df["Date"] = df["Date"].dt.strftime("%d-%m-%Y")
+
+# Display Original Dataset
+print("Original Dataset")
+display(df.head(15))
+
+
+# Step 2 – Set Hierarchical Index
+midx = df.set_index(
+    ["Region", "Store", "Date", "Category"]
+).sort_index()
+
+
+# Step 3 – Stack / Unstack
+unstacked = midx["Revenue"].unstack("Category")
+
+restacked = unstacked.stack().to_frame(
+    name="Revenue"
+)
+
+print("\nUnstacked Data:")
+display(unstacked.head())
+
+print("\nRestacked Data:")
+display(restacked.head())
+
+
+# Step 4 – Create Month Column
+df["Month"] = pd.to_datetime(
+    df["Date"], format="%d-%m-%Y"
+).dt.strftime("%b")
+
+
+# Step 5 – Pivot Table
+sample = df[df["Region"] == "North"]
+
+pivot = pd.pivot_table(
+    sample,
+    index="Month",
+    columns="Category",
+    values="Revenue",
+    aggfunc="sum"
+)
+
+print("\nNorth Region Pivot Table:")
+display(pivot.round(2))
+
+pt = pd.pivot_table(
+    df,
+    values="Revenue",
+    index=["Region", "Month"],
+    columns="Category",
+    aggfunc="sum",
+    margins=True,
+    margins_name="Total"
+).round(2)
+
+print("\nComplete Pivot Table:")
+display(pt.head(15))
+
+
+# Step 6 – Swap Levels
+swapped = midx.swaplevel(
+    "Store", "Region"
+).sort_index()
+
+print("\nSwapped Index:")
+display(swapped.head())
+
+
+# Step 7 – Melt
+wide = df.pivot_table(
+    values="Revenue",
+    index=["Region", "Store", "Date"],
+    columns="Category",
+    aggfunc="sum"
+).reset_index()
+
+long = wide.melt(
+    id_vars=["Region", "Store", "Date"],
+    value_vars=categories,
+    var_name="Category",
+    value_name="Revenue"
+)
+
+print("\nMelted Data:")
+display(long.head(10))
+
+
+# Step 8 – Crosstab
+ct = pd.crosstab(
+    df["Region"],
+    df["Category"],
+    values=df["Units"],
+    aggfunc="sum"
+).fillna(0).astype(int)
+
+print("\nCrosstab – Region vs Category:")
+display(ct)
+
+
+# Step 9 – Bar Chart
+sum_by_region = df.groupby(
+    ["Region", "Category"]
+)["Revenue"].sum().unstack()
+
+sum_by_region.plot(
+    kind="bar",
+    figsize=(8, 5),
+    title="Revenue by Region & Category"
+)
+
+plt.xlabel("Region")
+plt.ylabel("Revenue")
+plt.xticks(rotation=0)
+plt.tight_layout()
+plt.show()
+
+
+# Step 10 – Heatmap
+plt.figure(figsize=(8, 5))
+
+plt.imshow(
+    pivot.fillna(0).values,
+    aspect="auto",
+    cmap="YlOrRd"
+)
+
+plt.title("North Region - Monthly Revenue")
+plt.xlabel("Category")
+plt.ylabel("Month")
+
+plt.xticks(
+    range(len(pivot.columns)),
+    pivot.columns,
+    rotation=20
+)
+
+plt.yticks(
+    range(len(pivot.index)),
+    pivot.index
+)
+
+plt.colorbar(label="Revenue")
+plt.tight_layout()
+plt.show()
+
+
+# Final Result
+print("\nProgram Executed Successfully!")
