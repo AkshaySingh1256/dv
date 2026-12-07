@@ -1,0 +1,31 @@
+A Dashboard in Tableau is a collection of views (charts, maps, tables) displayed together for comparative analysis.
+
+Step 1.Create Worksheets
+1.	Connect to Sample – Superstore dataset.
+2.	Create at least two visualizations:
+3.	Sales by Region (Bar Chart)
+Go to a new worksheet (click on the Worksheet tab at the bottom).
+From the Data Pane (left side):
+Drag Region → to Rows. and Drag Sales → to Columns.
+Tableau will automatically create a horizontal bar chart showing total Sales	for each Region.
+4.	Profit by Year (Line Chart) Open a new worksheet.
+ From the Data Pane:
+Drag Order Date → to Columns. Tableau will show years by default. Drag Profit → to Rows.
+Tableau creates a line chart showing Profit trend over the years.
+5.	Save them as separate worksheets.
+Step 2. Create a Dashboard
+6.	Click New Dashboard (bottom tab).
+7.	From the left pane, drag the created worksheets into the dashboard canvas.
+8.	Arrange them side by side or top-bottom layout.
+9.	Add interactive elements:
+1.	Filters (e.g., Category filter)
+2.	Parameter controls
+3.	Legends
+Step 3. Use Device Designer
+10.	On the top menu → Dashboard → Device layouts.
+11.	Choose Device type: Desktop, Tablet, Phone.
+Tableau will display a preview frame for that device.
+ For Desktop: Keep all charts, filters, and legends visible.
+For Tablet: Adjust layout (stack charts vertically for better fit).
+For Phone: Show only the most important chart (use scrolling design).
+
