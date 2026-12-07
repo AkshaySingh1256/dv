@@ -1,0 +1,21 @@
+Aim : CREATING GEOSPATIAL FEATURE MAPS IN TABLEAU USING GEOSPATIAL DATA
+To visualize and analyze geographic (spatial) data in Tableau by creating feature maps.
+
+Step 1: Connect to Data
+•	Connect to the dataset (Sample – Superstore.xlsx).
+•	In the Data Source tab, ensure geographic fields (Country, State, City) are recognized with a globe icon.
+•	If not, right-click the field → Geographic Role → Assign (Country, State, City, Postal Code).
+Step 2: Create a Basic Map
+•	Drag State (or City) to Rows; Tableau automatically generates a map view.
+•	If not: Show Me → select Map.
+ Step 3: Add Measure to Map
+•	Drag Sales (or Profit) to Size on the Marks card.
+•	Drag Profit to Colour. The map now shows circles sized by Sales and coloured by Profit.
+ Step 4: Customize Geographic Layers (Tableau 25.2)
+•	Map → Background Layers.
+•	Turn ON/OFF features such as Streets and Highways, Country Borders and Zip Code Boundaries.
+•	Change the Background Map Style: Normal (default), Dark or Satellite. Use Dark to highlight colourful data points and Satellite for a real-world look.
+ Final map with geographic insights
+ 
+ 
+
