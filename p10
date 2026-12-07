@@ -1,0 +1,24 @@
+Step 1: Visualization 1 – Sales by Region (Bar Chart)
+•	Open a new worksheet; drag Region → Columns and Sales → Rows.
+•	Show Me → Bar Chart (if not already selected).
+•	Drag Sales again onto Label; right-click axis → Format → change to currency.
+ Step 2: Visualization 2 – Profit Trend by Year (Line Chart)
+•	Open a new worksheet; drag Order Date → Columns and select Year(Order Date).
+•	Drag Profit → Rows; add labels/tooltips for clarity.
+ Step 3: Visualization 3 – Category-wise Sales (Pie Chart)
+•	Drag Category → Colour and Sales → Angle; select Pie Chart in Show Me.
+•	Drag Category → Label; adjust size with the Size shelf.
+ Renaming Worksheets
+Double-click the sheet tab and type a meaningful name, e.g., Sales by Region, Profit Trend, Forecast Analysis, Customer Map.
+ Step 4: Create a Dashboard
+•	Dashboard → New Dashboard; drag the worksheets from the Sheets pane onto the canvas.
+•	Arrange using Tiled (grid-like) or Floating (free positioning) layout.
+•	Add filters and legends, e.g., a Region filter to control all charts.
+ Step 5: Create a Story
+•	Story → New Story; drag a Dashboard or Worksheet into the story point.
+•	Add captions/annotations, e.g., "Sales in the West Region show the highest growth over 3 years."
+•	Add multiple story points: Point 1 – Sales by Region, Point 2 – Profit Trend, Point 3 – Category Analysis.
+•	Format the story: adjust size, fonts and navigation buttons.
+ Step 6: Save and Present
+•	Save the workbook as .twb / .twbx.
+•	Present the story and click through the story points like slides.
