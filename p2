@@ -1,0 +1,99 @@
+1. Create Date table DateTable = CALENDAR ( DATE(2023,1,1), DATE(2025,12,31) ) Year = YEAR ( DateTable[Date] ) 
+Month = FORMAT ( DateTable[Date], "MMM" ) Quarter = "Q" & FORMAT ( DateTable[Date], "Q" ) 
+Mark as Date table; relate DateTable[Date] → fact [OrderDate]. 
+2. Base measures Total Revenue = SUM('retail_sales_powerbi_practice'[Revenue]) 
+Total Profit  = SUM('retail_sales_powerbi_practice'[Profit]) 
+Time-intelligence measures 
+Revenue YTD =
+TOTALYTD(
+    [Total Revenue],
+    'DateTable'[Date]
+)
+
+Revenue QTD =
+TOTALQTD(
+    [Total Revenue],
+    'DateTable'[Date]
+)
+
+Revenue MTD =
+TOTALMTD(
+    [Total Revenue],
+    'DateTable'[Date]
+)
+
+Revenue PY =
+CALCULATE(
+    [Total Revenue],
+    SAMEPERIODLASTYEAR('DateTable'[Date])
+)
+
+YoY % =
+DIVIDE(
+    [Total Revenue] - [Revenue PY],
+    [Revenue PY],
+    0
+)
+
+Revenue PM =
+CALCULATE(
+    [Total Revenue],
+    PREVIOUSMONTH('DateTable'[Date])
+)
+
+MoM % =
+DIVIDE(
+    [Total Revenue] - [Revenue PM],
+    [Revenue PM],
+    0
+)
+
+Running Total =
+CALCULATE(
+    [Total Revenue],
+    FILTER(
+        ALL('DateTable'[Date]),
+        'DateTable'[Date] <= MAX('DateTable'[Date])
+    )
+)
+
+
+
+
+import pandas as pd
+import matplotlib.pyplot as plt
+# Load dataset
+df = pd.read_csv("retail_sales_powerbi_practice.csv") df["OrderDate"] = pd.to_datetime(df["OrderDate"])
+# Date parts
+df["Year"] = df["OrderDate"].dt.year df["Month"] = df["OrderDate"].dt.month df["Quarter"] = df["OrderDate"].dt.quarter
+month_names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+"Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+# ---------- 1. Revenue YTD trend by year ----------
+monthly = df.groupby(["Year", "Month"])["Revenue"].sum().reset_index() monthly["Revenue_YTD"] = monthly.groupby("Year")["Revenue"].cumsum()
+
+plt.figure(figsize=(10, 5))
+for yr, g in monthly.groupby("Year"):
+plt.plot(g["Month"], g["Revenue_YTD"], marker="o", label=str(yr)) plt.xticks(range(1, 13), month_names)
+plt.title("Revenue YTD Trend by Year") plt.xlabel("Month") plt.ylabel("Cumulative Revenue") plt.legend()
+plt.grid(True, linestyle="--", alpha=0.5) plt.tight_layout()
+plt.show()
+
+# ---------- 2. YoY revenue comparison (2025 vs 2024) ----------
+pivot = monthly.pivot(index="Month", columns="Year", values="Revenue") pivot = pivot.reindex(range(1, 13))
+pivot[[2024, 2025]].plot(kind="bar", figsize=(10, 5), width=0.75) plt.xticks(range(12), month_names, rotation=0)
+plt.title("YoY Revenue Comparison (2025 vs 2024)") plt.xlabel("Month")
+plt.ylabel("Revenue") plt.legend(title="Year") plt.tight_layout() plt.show()
+
+# ---------- 3. Profit QTD trend by year ----------
+qtr = df.groupby(["Year", "Quarter"])["Profit"].sum().reset_index() qtr["Profit_QTD"] = qtr.groupby("Year")["Profit"].cumsum()
+
+plt.figure(figsize=(10, 5))
+for yr, g in qtr.groupby("Year"):
+plt.plot(g["Quarter"], g["Profit_QTD"], marker="o", label=str(yr)) plt.xticks([1, 2, 3, 4], ["Q1", "Q2", "Q3", "Q4"])
+ 
+plt.title("Profit Quarter-to-Date (QTD) Trend by Year") plt.xlabel("Quarter")
+plt.ylabel("Profit QTD") plt.legend()
+plt.grid(True, linestyle="--", alpha=0.5) plt.tight_layout()
+plt.show()
+
